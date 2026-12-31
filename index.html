@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strawberry Post Office — New Year 2027 by Azie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            babyPink: '#F9CED8',
+            strawberryRed: '#E96F83',
+            warmCream: '#FFF1DF',
+            pastelGreen: '#B8D3A6',
+            softBrown: '#A66C75',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFF1DF;
+      color: #5A3A40;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+    .gingham-bg {
+      background-color: #FFF1DF;
+      background-image:
+        linear-gradient(90deg, rgba(249, 206, 216, 0.42) 50%, transparent 50%),
+        linear-gradient(rgba(249, 206, 216, 0.42) 50%, transparent 50%);
+      background-size: 36px 36px;
+    }
+    .paper-letter {
+      background-color: #FFFDF9;
+      background-image: radial-gradient(rgba(166, 108, 117, 0.14) 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    @keyframes berryBounce {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      45% { transform: translateY(-7px) scaleY(1.03); }
+      70% { transform: translateY(1px) scaleY(0.97); }
+    }
+    @keyframes berryWave {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-16deg); }
+      40% { transform: rotate(14deg); }
+      60% { transform: rotate(-12deg); }
+      80% { transform: rotate(10deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes cardSlide {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes crackShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.04); }
+      40% { transform: rotate(6deg) scale(1.05); }
+      60% { transform: rotate(-4deg) scale(1.03); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0.9; }
+    }
+    @keyframes fireworkBurst {
+      0% { transform: scale(0.2); opacity: 1; }
+      70% { transform: scale(1.15); opacity: 0.95; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
+    }
+
+    .animate-float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-cloud-drift { animation: cloudDrift 7s ease-in-out infinite; }
+    .animate-berry-bounce { animation: berryBounce 2.2s ease-in-out infinite; }
+    .animate-berry-wave { transform-origin: 18px 82px; animation: berryWave 0.9s ease-in-out; }
+    .animate-pop-in { animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-card-slide { animation: cardSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-crack-shake { animation: crackShake 0.55s ease-in-out; }
+    .animate-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="gingham-bg min-h-screen flex flex-col justify-between selection:bg-babyPink selection:text-strawberryRed">
+  <div id="app" class="w-full min-h-screen flex flex-col justify-between relative"></div>
+
+  <script>
+    // =========================================================================
+    // STRUCTURED DATA
+    // =========================================================================
+    const STAMPS = [
+      { id: 'strawberry', name: 'Strawberry Stamp', page: 1, icon: '🍓', color: '#E96F83', bg: '#FFE3E8', desc: 'Welcome to Strawberry Town' },
+      { id: 'mail', name: 'Mail Stamp', page: 2, icon: '✉️', color: '#A66C75', bg: '#FFF1DF', desc: 'Met Berry behind the counter' },
+      { id: 'gift', name: 'Gift Stamp', page: 3, icon: '🎁', color: '#E96F83', bg: '#F9CED8', desc: 'Opened your special 2027 parcel' },
+      { id: 'happiness', name: 'Happiness Stamp', page: 4, icon: '🌸', color: '#6E9B56', bg: '#E4F1DA', desc: 'Read all 4 affirmation cards' },
+      { id: 'wish', name: 'Wish Stamp', page: 4, icon: '💌', color: '#C85A6D', bg: '#FFE8EE', desc: 'Opened all 4 New Year wishes' },
+      { id: 'cookie', name: 'Cookie Stamp', page: 4, icon: '🩹', color: '#E06C7E', bg: '#FFF0F3', desc: 'Tried the Emergency Happiness Kit' },
+      { id: 'love', name: 'Love Stamp', page: 4, icon: '🩷', color: '#B85D6C', bg: '#FDE2E8', desc: 'Read Azie’s personal note' },
+      { id: 'fortune', name: 'Fortune Stamp', page: 5, icon: '🥠', color: '#9E6644', bg: '#FFF2D6', desc: 'Cracked open Berry’s fortune cookie' },
+    ];
+
+    const BERRY_DIALOGUES_PAGE2 = [
+      { text: 'Hiiii! Welcome to our little post office!', expr: 'waving' },
+      { text: 'I’m Berry, your delivery buddy!', expr: 'happy' },
+      { text: 'We’ve got a special package waiting here. It took us a whole lot of strawberry energy to prepare it!', expr: 'excited' },
+      { text: 'Ready to see what’s inside?', expr: 'surprised' },
+    ];
+
+    const HAPPINESS_CARDS = [
+      {
+        title: 'You’re doing fine!',
+        body: 'Just a little reminder that you’re doing better than you think. Life can get a little messy sometimes, but that’s part of the journey. Take your time, there’s no need to rush everything.',
+        badge: 'Card 1 / 4',
+        tint: '#FFFDF9',
+        accent: '#E96F83',
+      },
+      {
+        title: 'Take a break!',
+        body: 'You don’t have to be productive all the time. It’s okay to rest, do nothing, watch silly videos, or spend the whole day recharging. You deserve that too!',
+        badge: 'Card 2 / 4',
+        tint: '#F4F9F0',
+        accent: '#6E9B56',
+      },
+      {
+        title: 'One step at a time',
+        body: 'You don’t need to have everything figured out right now. Just keep going at your own pace. Little progress is still progress!',
+        badge: 'Card 3 / 4',
+        tint: '#FFF7FA',
+        accent: '#A66C75',
+      },
+      {
+        title: 'A tiny compliment',
+        body: 'In case nobody has said this today, you’re doing a pretty good job at being you. Keep that in mind, okay? 🍓',
+        badge: 'Card 4 / 4',
+        tint: '#FFF9EC',
+        accent: '#E96F83',
+      },
+    ];
+
+    const WISH_ENVELOPES = [
+      {
+        id: 'happiness',
+        label: 'Envelope 1 — Happiness',
+        shortTitle: 'Happiness',
+        stamp: '🍓',
+        ribbon: '#E96F83',
+        message: 'I hope this year brings you lots of laughter, fun little adventures, and happy moments that make you think, ‘wow, life is actually pretty nice.’',
+      },
+      {
+        id: 'good-things',
+        label: 'Envelope 2 — Good Things Ahead',
+        shortTitle: 'Good Things Ahead',
+        stamp: '✨',
+        ribbon: '#7DA663',
+        message: 'I hope all the things you’ve been working on slowly fall into place. May you get good news, exciting opportunities, and plenty of reasons to celebrate!',
+      },
+      {
+        id: 'peaceful-year',
+        label: 'Envelope 3 — A Peaceful Year',
+        shortTitle: 'A Peaceful Year',
+        stamp: '☁️',
+        ribbon: '#A66C75',
+        message: 'I hope you have more days when everything feels okay. Less worrying, less overthinking, and more time to enjoy the little things.',
+      },
+      {
+        id: 'new-memories',
+        label: 'Envelope 4 — New Memories',
+        shortTitle: 'New Memories',
+        stamp: '🌷',
+        ribbon: '#E38495',
+        message: 'I hope you meet amazing people, discover new things, try something you’ve never tried before, and make memories worth keeping.',
+      },
+    ];
+
+    const EMERGENCY_MESSAGES = {
+      hug: [
+        'Sending virtual hugs!! Please accept this delivery immediately.',
+        'Consider yourself officially hugged. No escape.',
+        'Here’s a little hug for no particular reason. Just because!',
+      ],
+      laugh: [
+        'Okay brain, that’s enough for today. Clock out.',
+        'BREAKING NEWS: A very cool person is reading this. It’s you.',
+        'Have you tried eating something yummy? Asking for scientific purposes.',
+        'Your current mission: find a snack. This is important.',
+      ],
+      motivate: [
+        'Come onnn, you’ve got this! One tiny step at a time.',
+        'Your future self is already cheering for you!',
+        'Don’t underestimate what you can do. Keep going!',
+        'You’ve made it this far. That’s something to be proud of.',
+      ],
+    };
+
+    const AZIE_LETTER_PARAGRAPHS = [
+      'Just wanted to say thank you for being part of my year!',
+      'I’m really glad we got to share some moments together this year, whether it was through random conversations, silly jokes, little adventures, or just being around.',
+      'Maybe we don’t always realize how much the little things mean, but I’m happy to have those memories.',
+      'As we step into 2027, I hope things get a little easier, days get a little brighter, and life brings you lots of good surprises.',
+      'Wishing you good health, happiness, success, and everything nice that you deserve.',
+      'Let’s make more fun memories next year, shall we?',
+      'Happy New Year!! Hope 2027 treats you really, really well.',
+    ];
+
+    const FORTUNE_MESSAGES = [
+      'Good things are making their way to you. Trust the process!',
+      'Your next favorite memory is still waiting to happen.',
+      'You might just surprise yourself this year!',
+      'More laughs, less worries. That’s the agenda.',
+      'A little luck, a lot of happiness, and maybe some extra snacks.',
+      '2027 called. It said you’re doing great!',
+      'Plot twist: things might turn out even better than expected.',
+      'Your snack collection is about to get even better. Probably.',
+    ];
+
+    const PAGE_NAMES = [
+      'Loading',
+      'Strawberry Town',
+      'Meet Berry',
+      'Your Package',
+      'Little Gifts',
+      'Fortune Cookie',
+      'Delivery Complete',
+    ];
+
+    // =========================================================================
+    // SOUND ENGINE (WEB AUDIO API)
+    // =========================================================================
+    const soundEngine = (() => {
+      let ctx = null;
+      let musicTimer = null;
+      let noteStep = 0;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) ctx = new AudioContext();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0, slideTo = null) {
+        if (!state.soundEnabled) return;
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function pop() {
+        playTone(520, 0.09, 'sine', 0.09, 0, 760);
+      }
+
+      function rustle() {
+        if (!state.soundEnabled) return;
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1600, audioCtx.currentTime);
+        filter.Q.setValueAtTime(1.4, audioCtx.currentTime);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      }
+
+      function sparkle() {
+        const notes = [659.25, 880, 1046.5, 1318.5];
+        notes.forEach((n, idx) => {
+          playTone(n, 0.22, 'triangle', 0.065, idx * 0.065);
+        });
+      }
+
+      function chime() {
+        playTone(783.99, 0.16, 'sine', 0.08, 0);
+        playTone(1174.66, 0.34, 'triangle', 0.08, 0.08);
+      }
+
+      function crack() {
+        pop();
+        rustle();
+        playTone(260, 0.12, 'square', 0.04, 0.05, 130);
+        sparkle();
+      }
+
+      function celebrate() {
+        const fanfare = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5];
+        fanfare.forEach((n, idx) => {
+          playTone(n, 0.24, 'triangle', 0.085, idx * 0.11);
+        });
+      }
+
+      // Cozy music-box melody loop (never autoplays before user interaction)
+      const melodyNotes = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 783.99, 880.00, 783.99,
+        659.25, 783.99, 1046.50, 783.99,
+        698.46, 587.33, 523.25, 392.00,
+      ];
+
+      function startMusic() {
+        if (musicTimer || !state.musicEnabled) return;
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+
+        const playStep = () => {
+          if (!state.musicEnabled) return;
+          const c = ensureCtx();
+          if (!c) return;
+          const freq = melodyNotes[noteStep % melodyNotes.length];
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.028, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.58);
+          noteStep++;
+        };
+
+        playStep();
+        musicTimer = setInterval(playStep, 620);
+      }
+
+      function stopMusic() {
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      return { pop, rustle, sparkle, chime, crack, celebrate, startMusic, stopMusic, ensureCtx };
+    })();
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentPage: 0,
+      loadingProgress: 0,
+      userInteracted: false,
+      soundEnabled: true,
+      musicEnabled: false,
+
+      // Page 1
+      berryWaving: false,
+      mailboxPopup: false,
+
+      // Page 2
+      dialogueIndex: 0,
+
+      // Page 3
+      packageOpened: false,
+      showConfetti: false,
+
+      // Page 4 Gifts
+      activeGiftModal: null, // 'gift1' | 'gift2' | 'gift3' | 'gift4' | null
+      gift1CardIndex: 0,
+      gift1ViewedCards: [0],
+      gift2OpenedEnvelopes: [],
+      gift2ActiveEnvelope: null,
+      gift3Category: null, // 'hug' | 'laugh' | 'motivate'
+      gift3Message: '',
+      gift3AnimKey: 0,
+      gift4Unlocked: false,
+      gift4Opened: false,
+
+      // Page 5
+      fortuneCracked: false,
+      fortuneText: '',
+      fortuneAnimKey: 0,
+
+      // Stamps & Modals
+      collectedStamps: [],
+      stampToast: null,
+      citizenModalOpen: false,
+      citizenModalShown: false,
+      stampDrawerOpen: false,
+    };
+
+    let loadingInterval = null;
+
+    function markInteracted() {
+      state.userInteracted = true;
+      soundEngine.ensureCtx();
+    }
+
+    function unlockStamp(stampId) {
+      if (state.collectedStamps.includes(stampId)) return;
+      state.collectedStamps.push(stampId);
+      const stamp = STAMPS.find((s) => s.id === stampId);
+      soundEngine.chime();
+      state.stampToast = stamp;
+      render();
+      setTimeout(() => {
+        if (state.stampToast && state.stampToast.id === stampId) {
+          state.stampToast = null;
+          render();
+        }
+      }, 2800);
+
+      if (state.collectedStamps.length === STAMPS.length && !state.citizenModalShown) {
+        state.citizenModalShown = true;
+        setTimeout(() => {
+          state.citizenModalOpen = true;
+          soundEngine.celebrate();
+          render();
+        }, 700);
+      }
+    }
+
+    function goToPage(pageNum, silent = false) {
+      markInteracted();
+      if (!silent) soundEngine.pop();
+      state.currentPage = Math.max(0, Math.min(6, pageNum));
+      state.mailboxPopup = false;
+
+      if (state.currentPage === 1) {
+        unlockStamp('strawberry');
+      } else if (state.currentPage === 2) {
+        unlockStamp('mail');
+      } else if (state.currentPage === 6) {
+        soundEngine.celebrate();
+      }
+
+      if (state.currentPage === 0) {
+        startLoadingSequence();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function startLoadingSequence() {
+      if (loadingInterval) clearInterval(loadingInterval);
+      state.loadingProgress = 0;
+      loadingInterval = setInterval(() => {
+        state.loadingProgress += Math.floor(Math.random() * 14) + 9;
+        if (state.loadingProgress >= 100) {
+          state.loadingProgress = 100;
+          clearInterval(loadingInterval);
+          loadingInterval = null;
+          render();
+          setTimeout(() => {
+            if (state.currentPage === 0) {
+              state.currentPage = 1;
+              unlockStamp('strawberry');
+              render();
+            }
+          }, 520);
+        } else {
+          render();
+        }
+      }, 170);
+    }
+
+    // =========================================================================
+    // SVG MASCOT: BERRY
+    // =========================================================================
+    function renderBerry(expression = 'happy', sizeClass = 'w-32 h-36', extraClass = '') {
+      const waveClass = state.berryWaving || expression === 'waving' ? 'animate-berry-wave' : '';
+
+      let mouthSvg = `<path d="M 52 63 Q 60 70 68 63" stroke="#5A3A40" stroke-width="3" fill="none" stroke-linecap="round" />`;
+      if (expression === 'excited' || expression === 'celebrating') {
+        mouthSvg = `<path d="M 50 61 Q 60 74 70 61 Z" fill="#FFF1DF" stroke="#5A3A40" stroke-width="2.6" stroke-linejoin="round" />`;
+      } else if (expression === 'surprised') {
+        mouthSvg = `<ellipse cx="60" cy="64" rx="4.5" ry="6" fill="#FFF1DF" stroke="#5A3A40" stroke-width="2.5" />`;
+      } else if (expression === 'confused') {
+        mouthSvg = `<path d="M 52 65 Q 56 61 60 65 Q 64 69 68 64" stroke="#5A3A40" stroke-width="2.8" fill="none" stroke-linecap="round" />`;
+      } else if (expression === 'sleepy') {
+        mouthSvg = `<circle cx="60" cy="64" r="3" fill="#5A3A40" />`;
+      }
+
+      let eyesSvg = `
+        <circle cx="47" cy="52" r="4.6" fill="#5A3A40" />
+        <circle cx="45.6" cy="50.4" r="1.7" fill="#FFFFFF" />
+        <circle cx="73" cy="52" r="4.6" fill="#5A3A40" />
+        <circle cx="71.6" cy="50.4" r="1.7" fill="#FFFFFF" />
+      `;
+      if (expression === 'sleepy') {
+        eyesSvg = `
+          <path d="M 42 52 Q 47 56 52 52" stroke="#5A3A40" stroke-width="2.8" fill="none" stroke-linecap="round" />
+          <path d="M 68 52 Q 73 56 78 52" stroke="#5A3A40" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        `;
+      } else if (expression === 'excited' || expression === 'celebrating') {
+        eyesSvg = `
+          <path d="M 42 53 Q 47 46 52 53" stroke="#5A3A40" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M 68 53 Q 73 46 78 53" stroke="#5A3A40" stroke-width="3" fill="none" stroke-linecap="round" />
+        `;
+      } else if (expression === 'confused') {
+        eyesSvg = `
+          <circle cx="47" cy="51" r="4.5" fill="#5A3A40" />
+          <circle cx="45.8" cy="49.5" r="1.6" fill="#FFFFFF" />
+          <circle cx="73" cy="53" r="4.8" fill="#5A3A40" />
+          <circle cx="71.8" cy="51.4" r="1.7" fill="#FFFFFF" />
+          <path d="M 68 43 L 78 45" stroke="#5A3A40" stroke-width="2.4" stroke-linecap="round" />
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 120 132" class="${sizeClass} ${extraClass} select-none overflow-visible" aria-label="Berry the Strawberry Mailman">
+          <!-- Left Arm (Waves when waving) -->
+          <g class="${waveClass}">
+            <path d="M 30 74 Q 12 62 15 44" stroke="#E96F83" stroke-width="10" stroke-linecap="round" fill="none" />
+            <circle cx="15" cy="43" r="6" fill="#F9CED8" stroke="#A66C75" stroke-width="2" />
+          </g>
+          <!-- Right Arm -->
+          <path d="M 90 74 Q 106 82 103 95" stroke="#E96F83" stroke-width="10" stroke-linecap="round" fill="none" />
+          <circle cx="103" cy="96" r="6" fill="#F9CED8" stroke="#A66C75" stroke-width="2" />
+
+          <!-- Tiny Feet -->
+          <ellipse cx="47" cy="116" rx="10" ry="6.5" fill="#A66C75" />
+          <ellipse cx="73" cy="116" rx="10" ry="6.5" fill="#A66C75" />
+
+          <!-- Round Chubby Strawberry Body -->
+          <path d="M 60 22 C 87 22 98 46 94 74 C 90 98 74 112 60 112 C 46 112 30 98 26 74 C 22 46 33 22 60 22 Z"
+                fill="#E96F83" stroke="#A66C75" stroke-width="3" />
+
+          <!-- Subtle Strawberry Seeds -->
+          <ellipse cx="38" cy="66" rx="2.1" ry="3.2" fill="#FFF1DF" opacity="0.85" transform="rotate(-12 38 66)" />
+          <ellipse cx="82" cy="66" rx="2.1" ry="3.2" fill="#FFF1DF" opacity="0.85" transform="rotate(12 82 66)" />
+          <ellipse cx="44" cy="88" rx="2.1" ry="3.2" fill="#FFF1DF" opacity="0.85" transform="rotate(-8 44 88)" />
+          <ellipse cx="76" cy="88" rx="2.1" ry="3.2" fill="#FFF1DF" opacity="0.85" transform="rotate(8 76 88)" />
+          <ellipse cx="60" cy="98" rx="2.1" ry="3.2" fill="#FFF1DF" opacity="0.85" />
+
+          <!-- Rosy Cheeks -->
+          <ellipse cx="38" cy="60" rx="6" ry="3.8" fill="#F9CED8" opacity="0.9" />
+          <ellipse cx="82" cy="60" rx="6" ry="3.8" fill="#F9CED8" opacity="0.9" />
+
+          <!-- Eyes & Mouth -->
+          ${eyesSvg}
+          ${mouthSvg}
+
+          <!-- Miniature Mail Carrier Bag (Crossbody Strap + Cream Bag) -->
+          <path d="M 33 66 Q 60 88 89 72" stroke="#A66C75" stroke-width="4" fill="none" stroke-linecap="round" />
+          <rect x="64" y="75" width="32" height="23" rx="6" fill="#FFF1DF" stroke="#A66C75" stroke-width="2.5" />
+          <path d="M 64 81 L 80 89 L 96 81" stroke="#E96F83" stroke-width="2.2" fill="none" stroke-linejoin="round" />
+          <circle cx="80" cy="89" r="3" fill="#E96F83" />
+
+          <!-- Green Strawberry Leaf Crown -->
+          <path d="M 60 25 C 48 12 32 16 35 27 C 44 27 52 26 60 25 Z" fill="#B8D3A6" stroke="#6E9B56" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M 60 25 C 72 12 88 16 85 27 C 76 27 68 26 60 25 Z" fill="#B8D3A6" stroke="#6E9B56" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M 60 25 C 55 10 65 10 60 25 Z" fill="#9EC489" stroke="#6E9B56" stroke-width="2" />
+
+          <!-- Cute Mini Mailman Cap -->
+          <path d="M 41 24 C 43 11 77 11 79 24 Z" fill="#FFF1DF" stroke="#A66C75" stroke-width="2.3" />
+          <rect x="43" y="19" width="34" height="5" rx="2" fill="#E96F83" />
+          <path d="M 38 24 L 82 24" stroke="#A66C75" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // SCENERY & DECORATIONS
+    // =========================================================================
+    function renderCloud(className = '') {
+      return `
+        <svg viewBox="0 0 130 64" class="w-24 sm:w-28 h-auto pointer-events-none select-none ${className}">
+          <path d="M 26 52 L 104 52 C 115 52 122 44 122 35 C 122 26 115 20 106 20 C 103 9 92 4 81 7 C 74 2 62 2 55 9 C 46 6 35 12 33 23 C 22 23 14 30 14 38 C 14 46 19 52 26 52 Z"
+                fill="#FFFFFF" stroke="#F9CED8" stroke-width="2.5" />
+        </svg>
+      `;
+    }
+
+    function renderSparkle(className = '') {
+      return `
+        <svg viewBox="0 0 28 28" class="w-5 h-5 pointer-events-none select-none animate-twinkle ${className}">
+          <path d="M 14 1 L 17 11 L 27 14 L 17 17 L 14 27 L 11 17 L 1 14 L 11 11 Z" fill="#E96F83" opacity="0.75" />
+        </svg>
+      `;
+    }
+
+    function renderTownScenery() {
+      return `
+        <div class="relative w-full max-w-4xl mx-auto pt-2 pb-4 px-2 select-none">
+          <!-- Clouds -->
+          <div class="flex justify-between items-center mb-1 px-2">
+            ${renderCloud('animate-cloud-drift')}
+            <div class="hidden sm:block">${renderSparkle('mt-2')}</div>
+            ${renderCloud('animate-cloud-drift')}
+          </div>
+
+          <!-- Village Scene -->
+          <div class="relative rounded-[32px] bg-gradient-to-b from-[#EBF7FF] via-[#FFF8EE] to-[#D8EBC9] border-4 border-white shadow-lg overflow-hidden pt-6 pb-5 px-3 sm:px-8">
+            <!-- Rolling Pastel Green Hills -->
+            <svg viewBox="0 0 800 220" preserveAspectRatio="none" class="w-full h-44 sm:h-56">
+              <!-- Back Hill -->
+              <path d="M 0 135 Q 200 85 410 130 T 800 120 L 800 220 L 0 220 Z" fill="#CBE3BA" />
+              <!-- Front Hill -->
+              <path d="M 0 155 Q 240 122 520 158 T 800 145 L 800 220 L 0 220 Z" fill="#B8D3A6" />
+
+              <!-- Tiny Pastel Cottage Left -->
+              <g transform="translate(68, 72)">
+                <rect x="8" y="28" width="54" height="38" rx="8" fill="#FFF1DF" stroke="#A66C75" stroke-width="2.5" />
+                <path d="M 2 30 L 35 6 L 68 30 Z" fill="#F9CED8" stroke="#A66C75" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="28" y="42" width="14" height="24" rx="4" fill="#E96F83" />
+                <circle cx="18" cy="44" r="5" fill="#BEE6FA" stroke="#A66C75" stroke-width="1.8" />
+              </g>
+
+              <!-- Tiny Pastel Cottage Right -->
+              <g transform="translate(655, 76)">
+                <rect x="8" y="26" width="52" height="36" rx="8" fill="#FFFDF9" stroke="#A66C75" stroke-width="2.5" />
+                <path d="M 2 28 L 34 6 L 66 28 Z" fill="#B8D3A6" stroke="#6E9B56" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="27" y="39" width="13" height="23" rx="4" fill="#F9CED8" stroke="#A66C75" stroke-width="2" />
+              </g>
+
+              <!-- Center Strawberry Post Office Building -->
+              <g transform="translate(275, 16)">
+                <!-- Strawberry Dome Building -->
+                <path d="M 125 18 C 188 18 214 64 204 114 C 196 142 162 152 125 152 C 88 152 54 142 46 114 C 36 64 62 18 125 18 Z"
+                      fill="#E96F83" stroke="#A66C75" stroke-width="3.5" />
+                <!-- Strawberry Seeds -->
+                <ellipse cx="76" cy="64" rx="3" ry="4.5" fill="#FFF1DF" />
+                <ellipse cx="174" cy="64" rx="3" ry="4.5" fill="#FFF1DF" />
+                <ellipse cx="64" cy="96" rx="3" ry="4.5" fill="#FFF1DF" />
+                <ellipse cx="186" cy="96" rx="3" ry="4.5" fill="#FFF1DF" />
+                <!-- Green Strawberry Crown Roof -->
+                <path d="M 125 22 C 102 4 74 10 80 26 C 96 26 110 24 125 22 Z" fill="#B8D3A6" stroke="#6E9B56" stroke-width="2.5" />
+                <path d="M 125 22 C 148 4 176 10 170 26 C 154 26 140 24 125 22 Z" fill="#B8D3A6" stroke="#6E9B56" stroke-width="2.5" />
+                <!-- Post Office Front Sign -->
+                <rect x="65" y="64" width="120" height="26" rx="12" fill="#FFF1DF" stroke="#A66C75" stroke-width="2.5" />
+                <text x="125" y="81" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#A66C75">
+                  POST OFFICE 🍓
+                </text>
+                <!-- Door & Windows -->
+                <rect x="108" y="102" width="34" height="50" rx="8" fill="#FFF1DF" stroke="#A66C75" stroke-width="2.5" />
+                <circle cx="135" cy="128" r="2.5" fill="#E96F83" />
+                <rect x="74" y="106" width="22" height="22" rx="6" fill="#FFF8EE" stroke="#A66C75" stroke-width="2.2" />
+                <rect x="154" y="106" width="22" height="22" rx="6" fill="#FFF8EE" stroke="#A66C75" stroke-width="2.2" />
+              </g>
+
+              <!-- Flowers along the hill -->
+              <circle cx="145" cy="176" r="5" fill="#FFF1DF" />
+              <circle cx="145" cy="176" r="2" fill="#E96F83" />
+              <circle cx="225" cy="186" r="5" fill="#FFFFFF" />
+              <circle cx="225" cy="186" r="2" fill="#E96F83" />
+              <circle cx="585" cy="182" r="5" fill="#FFF1DF" />
+              <circle cx="585" cy="182" r="2" fill="#E96F83" />
+              <circle cx="670" cy="172" r="5" fill="#FFFFFF" />
+              <circle cx="670" cy="172" r="2" fill="#E96F83" />
+            </svg>
+
+            <!-- Interactive Berry Standing Outside & Waving -->
+            <button
+              type="button"
+              onclick="handleBerryTownClick()"
+              title="Click Berry to wave!"
+              class="absolute bottom-3 left-1/2 -translate-x-28 sm:-translate-x-36 group focus:outline-none cursor-pointer transition-transform active:scale-95"
+            >
+              <div class="relative">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 bg-white text-softBrown text-xs font-bold px-2.5 py-0.5 rounded-full shadow border border-babyPink whitespace-nowrap">
+                  Wave! 👋
+                </span>
+                ${renderBerry(state.berryWaving ? 'waving' : 'happy', 'w-24 h-28 sm:w-28 sm:h-32', 'animate-berry-bounce')}
+              </div>
+            </button>
+
+            <!-- Interactive Cute Mailbox -->
+            <button
+              type="button"
+              onclick="handleMailboxClick()"
+              title="Check the mailbox"
+              class="absolute bottom-4 right-5 sm:right-14 group focus:outline-none cursor-pointer transition-transform hover:scale-105 active:scale-95"
+            >
+              <div class="flex flex-col items-center">
+                <span class="text-[11px] font-bold bg-white/95 text-softBrown px-2 py-0.5 rounded-full border border-babyPink shadow-sm mb-1 group-hover:bg-babyPink transition-colors">
+                  Mailbox 📮
+                </span>
+                <svg viewBox="0 0 64 76" class="w-12 h-14 sm:w-14 sm:h-16 drop-shadow">
+                  <rect x="28" y="38" width="8" height="34" rx="3" fill="#A66C75" />
+                  <rect x="18" y="68" width="28" height="6" rx="3" fill="#8C5860" />
+                  <path d="M 12 24 C 12 13 21 8 32 8 L 46 8 C 52 8 56 13 56 20 L 56 38 L 12 38 Z"
+                        fill="#E96F83" stroke="#A66C75" stroke-width="2.5" />
+                  <rect x="18" y="22" width="22" height="6" rx="3" fill="#FFF1DF" />
+                  <path d="M 48 18 L 54 18 L 54 11" stroke="#FFF1DF" stroke-width="3" stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Funny Mailbox Popup -->
+            ${state.mailboxPopup ? `
+              <div class="absolute bottom-20 right-3 sm:right-12 z-20 max-w-[230px] bg-white border-2 border-strawberryRed rounded-2xl p-3 shadow-xl animate-pop-in">
+                <div class="flex items-start gap-2">
+                  <span class="text-lg">📮</span>
+                  <p class="text-xs sm:text-sm font-bold text-softBrown leading-snug">
+                    “Nope, your package isn’t here yet!”
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="closeMailboxPopup()"
+                  class="mt-2 text-[11px] font-extrabold text-strawberryRed hover:underline cursor-pointer"
+                >
+                  Got it!
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TOP BAR, STAMP COLLECTION & NAVIGATION
+    // =========================================================================
+    function renderTopBar() {
+      const count = state.collectedStamps.length;
+      const total = STAMPS.length;
+      const pageLabel = PAGE_NAMES[state.currentPage] || '';
+
+      return `
+        <header class="w-full sticky top-0 z-30 bg-[#FFF1DF]/92 backdrop-blur-md border-b-2 border-babyPink px-3 sm:px-6 py-2.5">
+          <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Left: Brand + Home -->
+            <div class="flex items-center gap-2">
+              ${state.currentPage > 0 ? `
+                <button
+                  type="button"
+                  onclick="goToPage(1)"
+                  title="Back to Strawberry Town"
+                  class="inline-flex items-center gap-1.5 bg-white hover:bg-babyPink/50 text-softBrown font-bold text-xs sm:text-sm px-3 py-1.5 rounded-full border-2 border-babyPink shadow-xs transition cursor-pointer"
+                >
+                  <span>🍓</span>
+                  <span class="hidden xs:inline">Town</span>
+                </button>
+              ` : ''}
+              <div class="flex items-center gap-1.5">
+                <span class="text-lg">📮</span>
+                <span class="font-display font-bold text-sm sm:text-base text-strawberryRed tracking-tight">
+                  Strawberry Post Office
+                </span>
+              </div>
+            </div>
+
+            <!-- Center: Page Progress Dots -->
+            ${state.currentPage > 0 ? `
+              <div class="hidden md:flex items-center gap-1.5 bg-white/80 px-3 py-1 rounded-full border border-babyPink">
+                <span class="text-xs font-extrabold text-softBrown mr-1">Page ${state.currentPage}/6</span>
+                ${[1, 2, 3, 4, 5, 6].map((p) => `
+                  <button
+                    type="button"
+                    onclick="goToPage(${p})"
+                    title="${PAGE_NAMES[p]}"
+                    class="h-2.5 rounded-full transition-all cursor-pointer ${
+                      state.currentPage === p ? 'w-6 bg-strawberryRed' : 'w-2.5 bg-babyPink hover:bg-softBrown/50'
+                    }"
+                  ></button>
+                `).join('')}
+              </div>
+            ` : `<span class="text-xs font-bold text-softBrown">${pageLabel}</span>`}
+
+            <!-- Right: Stamp Counter + Audio Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onclick="toggleStampDrawer()"
+                class="inline-flex items-center gap-1.5 bg-white hover:bg-[#FFF9EC] text-softBrown font-extrabold text-xs px-3 py-1.5 rounded-full border-2 border-strawberryRed/40 shadow-xs transition cursor-pointer"
+              >
+                <span>🏷️</span>
+                <span>${count} / ${total} stamps collected</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleMusic()"
+                title="${state.musicEnabled ? 'Pause cozy music' : 'Play cozy music'}"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-2 text-xs font-extrabold transition cursor-pointer ${
+                  state.musicEnabled
+                    ? 'bg-pastelGreen/60 border-[#7DA663] text-[#456632]'
+                    : 'bg-white border-babyPink text-softBrown hover:bg-babyPink/40'
+                }"
+              >
+                <span>${state.musicEnabled ? '🎵' : '🎶'}</span>
+                <span class="hidden sm:inline">${state.musicEnabled ? 'Music On' : 'Music'}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleSound()"
+                title="${state.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 bg-white border-babyPink text-softBrown hover:bg-babyPink/40 transition cursor-pointer text-sm"
+              >
+                ${state.soundEnabled ? '🔊' : '🔇'}
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderStampStrip() {
+      const unlockedCount = state.collectedStamps.length;
+      return `
+        <section class="w-full max-w-4xl mx-auto px-3 sm:px-6 mt-3">
+          <div class="bg-white/90 border-2 border-babyPink rounded-3xl p-3 sm:p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-base">📒</span>
+                <h3 class="font-display font-bold text-sm sm:text-base text-softBrown">
+                  Berry’s Stamp Collection
+                </h3>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-babyPink/50 text-strawberryRed">
+                ${unlockedCount} / ${STAMPS.length} stamps collected
+              </span>
+            </div>
+
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              ${STAMPS.map((st) => {
+                const isUnlocked = state.collectedStamps.includes(st.id);
+                return `
+                  <div
+                    title="${st.name}: ${st.desc}"
+                    class="flex flex-col items-center justify-center p-2 rounded-2xl border-2 transition-all text-center ${
+                      isUnlocked
+                        ? 'border-strawberryRed/50 shadow-xs animate-pop-in'
+                        : 'bg-gray-100/80 border-gray-200 opacity-50 grayscale'
+                    }"
+                    style="${isUnlocked ? `background-color: ${st.bg};` : ''}"
+                  >
+                    <span class="text-xl sm:text-2xl leading-none mb-1">${st.icon}</span>
+                    <span class="text-[10px] font-extrabold leading-tight ${isUnlocked ? 'text-softBrown' : 'text-gray-400'}">
+                      ${st.name.replace(' Stamp', '')}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBottomNav() {
+      if (state.currentPage === 0) return '';
+      const hasPrev = state.currentPage > 1;
+      const hasNext = state.currentPage < 6;
+
+      return `
+        <nav class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+          ${hasPrev ? `
+            <button
+              type="button"
+              onclick="goToPage(${state.currentPage - 1})"
+              class="inline-flex items-center gap-2 bg-white hover:bg-babyPink/45 text-softBrown font-extrabold text-sm px-4 py-2.5 rounded-full border-2 border-babyPink shadow-xs transition cursor-pointer active:scale-95"
+            >
+              <span>← Back</span>
+              <span class="hidden sm:inline text-xs opacity-75">(${PAGE_NAMES[state.currentPage - 1]})</span>
+            </button>
+          ` : `<div></div>`}
+
+          <div class="text-xs font-bold text-softBrown/80 text-center">
+            Page ${state.currentPage} of 6 • ${PAGE_NAMES[state.currentPage]}
+          </div>
+
+          ${hasNext ? `
+            <button
+              type="button"
+              onclick="goToPage(${state.currentPage + 1})"
+              class="inline-flex items-center gap-2 bg-strawberryRed hover:bg-[#dc5e73] text-white font-extrabold text-sm px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer active:scale-95"
+            >
+              <span>Next →</span>
+              <span class="hidden sm:inline text-xs opacity-90">(${PAGE_NAMES[state.currentPage + 1]})</span>
+            </button>
+          ` : `<div></div>`}
+        </nav>
+      `;
+    }
+
+    // =========================================================================
+    // PAGES 00 TO 06
+    // =========================================================================
+    function renderPage0() {
+      return `
+        <main class="flex-1 flex flex-col items-center justify-center px-4 py-10 bg-babyPink/55 relative overflow-hidden">
+          ${renderSparkle('top-8 left-8 sm:left-24')}
+          ${renderSparkle('top-16 right-10 sm:right-28')}
+          ${renderSparkle('bottom-16 left-12 sm:left-32')}
+          ${renderSparkle('bottom-12 right-8 sm:right-24')}
+
+          <div class="max-w-md w-full bg-white/95 border-4 border-white rounded-[36px] p-6 sm:p-8 shadow-xl text-center animate-pop-in">
+            <div class="flex justify-center items-center gap-3 mb-3">
+              <span class="text-2xl animate-float-slow">🍓</span>
+              <div class="relative">
+                ${renderBerry('excited', 'w-32 h-36', 'animate-berry-bounce')}
+                <!-- Gift box Berry is packing -->
+                <div class="mx-auto -mt-2 inline-flex items-center gap-1.5 bg-[#FFF1DF] border-2 border-strawberryRed px-3 py-1 rounded-2xl shadow-xs">
+                  <span>🎁</span>
+                  <span class="text-xs font-extrabold text-softBrown">Packing letters & 🍓</span>
+                </div>
+              </div>
+              <span class="text-2xl animate-float-slow">✨</span>
+            </div>
+
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-strawberryRed mt-2">
+              Preparing your little surprise…
+            </h1>
+            <p class="text-softBrown font-bold text-sm sm:text-base mt-1.5 mb-6">
+              Berry is packing some happiness for you!
+            </p>
+
+            <!-- Animated Loading Bar -->
+            <div class="w-full h-5 bg-[#FFF1DF] rounded-full border-2 border-babyPink overflow-hidden p-0.5 shadow-inner">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-babyPink via-strawberryRed to-[#ff8da1] transition-all duration-200"
+                style="width: ${state.loadingProgress}%"
+              ></div>
+            </div>
+            <p class="text-xs font-extrabold text-softBrown mt-2">
+              ${state.loadingProgress}% ready
+            </p>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderPage1() {
+      return `
+        <main class="flex-1 flex flex-col items-center px-3 sm:px-6 pt-4 pb-2">
+          <div class="w-full max-w-4xl text-center mb-2 animate-pop-in">
+            <span class="inline-block bg-white text-strawberryRed font-extrabold text-xs px-3.5 py-1 rounded-full border border-babyPink shadow-2xs mb-2">
+              NEW YEAR 2027 • STRAWBERRY TOWN
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl text-strawberryRed leading-tight">
+              Welcome to Strawberry Town!
+            </h1>
+            <p class="text-softBrown font-bold text-sm sm:text-lg mt-1">
+              A little happiness is waiting for you.
+            </p>
+            <p class="font-hand text-xl sm:text-2xl text-softBrown mt-0.5">
+              “A tiny town, a little package, and lots of happiness.”
+            </p>
+          </div>
+
+          ${renderTownScenery()}
+
+          <!-- Berry's Dialogue & Main CTA -->
+          <div class="w-full max-w-xl bg-white border-3 border-babyPink rounded-3xl p-4 sm:p-5 shadow-md text-center mt-1 animate-card-slide">
+            <div class="flex items-center justify-center gap-2 text-xs font-extrabold text-strawberryRed uppercase tracking-wider mb-1">
+              <span>🍓 Berry says</span>
+            </div>
+            <p class="text-softBrown font-bold text-sm sm:text-base mb-4">
+              “Oh, look who’s here! We’ve been expecting a visitor!”
+            </p>
+
+            <button
+              type="button"
+              onclick="goToPage(2)"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-lg sm:text-xl px-8 py-3.5 rounded-full shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            >
+              <span>LET’S GO! 🍓</span>
+            </button>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderPage2() {
+      const currentLine = BERRY_DIALOGUES_PAGE2[state.dialogueIndex] || BERRY_DIALOGUES_PAGE2[0];
+      const isLast = state.dialogueIndex === BERRY_DIALOGUES_PAGE2.length - 1;
+
+      return `
+        <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4">
+          <div class="w-full max-w-3xl bg-[#FFF8EE] border-4 border-white rounded-[34px] shadow-lg overflow-hidden">
+            <!-- Post Office Interior Header -->
+            <div class="bg-babyPink/60 px-5 py-3 border-b-2 border-babyPink flex items-center justify-between">
+              <span class="font-display font-bold text-softBrown text-base sm:text-lg">
+                🏠 Inside Strawberry Post Office
+              </span>
+              <span class="text-xs font-extrabold bg-white text-strawberryRed px-3 py-1 rounded-full">
+                Meet Your Mailman
+              </span>
+            </div>
+
+            <!-- Shelves with Letters & Parcels -->
+            <div class="p-4 sm:p-6 bg-gradient-to-b from-[#FFF1DF] to-[#FCE4EC]/45">
+              <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-white/85 border-2 border-[#E6C7CE] rounded-2xl p-3 mb-5 shadow-inner">
+                <div class="flex flex-col items-center justify-center bg-[#FFF9EC] rounded-xl p-2 border border-babyPink">
+                  <span class="text-2xl">💌</span>
+                  <span class="text-[11px] font-bold text-softBrown mt-1">Letters</span>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-[#FFF0F4] rounded-xl p-2 border border-babyPink">
+                  <span class="text-2xl">📦</span>
+                  <span class="text-[11px] font-bold text-softBrown mt-1">Parcels</span>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-[#F2F9EE] rounded-xl p-2 border border-pastelGreen">
+                  <span class="text-2xl">🍓</span>
+                  <span class="text-[11px] font-bold text-softBrown mt-1">Strawberry Jam</span>
+                </div>
+              </div>
+
+              <!-- Berry Behind Wooden Counter -->
+              <div class="relative flex flex-col items-center">
+                <div class="z-10 -mb-3">
+                  ${renderBerry(currentLine.expr, 'w-32 h-36 sm:w-36 sm:h-40', 'animate-berry-bounce')}
+                </div>
+
+                <!-- Wooden Counter -->
+                <div class="w-full max-w-xl bg-gradient-to-b from-[#C78B93] to-[#A66C75] border-3 border-[#8A535C] rounded-2xl px-4 py-3 text-center shadow-md z-20">
+                  <span class="font-display font-bold text-white text-xs sm:text-sm tracking-wide">
+                    ✦ STRAWBERRY POST COUNTER ✦
+                  </span>
+                </div>
+              </div>
+
+              <!-- Sequential Speech Bubble -->
+              <div class="mt-4 max-w-xl mx-auto bg-white border-2 border-babyPink rounded-3xl p-4 sm:p-6 shadow-sm text-center animate-card-slide" key="${state.dialogueIndex}">
+                <div class="flex items-center justify-center gap-1.5 text-xs font-extrabold text-strawberryRed mb-1.5">
+                  <span>Dialogue ${state.dialogueIndex + 1} of ${BERRY_DIALOGUES_PAGE2.length}</span>
+                </div>
+                <p class="text-softBrown font-bold text-base sm:text-xl leading-relaxed min-h-[3.5rem] flex items-center justify-center">
+                  “${currentLine.text}”
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  ${!isLast ? `
+                    <button
+                      type="button"
+                      onclick="nextDialogue()"
+                      class="bg-babyPink hover:bg-strawberryRed hover:text-white text-softBrown font-display font-bold text-base px-6 py-2.5 rounded-full border-2 border-strawberryRed/40 transition cursor-pointer active:scale-95"
+                    >
+                      Continue talking 💬
+                    </button>
+                  ` : ''}
+
+                  <button
+                    type="button"
+                    onclick="goToPage(3)"
+                    class="bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-base sm:text-lg px-7 py-3 rounded-full shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                  >
+                    SHOW ME! 🎁
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderPage3() {
+      return `
+        <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 relative">
+          ${state.showConfetti ? renderConfettiOverlay() : ''}
+
+          <div class="w-full max-w-2xl text-center mb-3 animate-pop-in">
+            <span class="inline-block bg-white text-strawberryRed font-extrabold text-xs px-3.5 py-1 rounded-full border border-babyPink mb-1">
+              SPECIAL PARCEL DELIVERY
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl text-strawberryRed">
+              A Package For You
+            </h1>
+          </div>
+
+          <!-- Berry Dialogue -->
+          <div class="w-full max-w-xl flex items-center justify-center gap-3 bg-white/95 border-2 border-babyPink rounded-3xl p-3.5 mb-5 shadow-xs">
+            ${renderBerry(state.packageOpened ? 'celebrating' : 'excited', 'w-20 h-24 shrink-0', 'animate-berry-bounce')}
+            <div class="text-left">
+              <p class="text-softBrown font-bold text-sm sm:text-base">
+                “Tadaaaa! This one’s yours!”
+              </p>
+              <p class="text-softBrown/90 font-semibold text-xs sm:text-sm mt-0.5">
+                “I hope you like it. We packed it with extra care!”
+              </p>
+            </div>
+          </div>
+
+          <!-- Large Cream & Pastel Pink Parcel -->
+          <div class="w-full max-w-lg bg-white border-4 border-babyPink rounded-[32px] p-5 sm:p-7 shadow-xl relative overflow-hidden animate-pop-in">
+            ${renderSparkle('top-4 right-4')}
+            ${renderSparkle('bottom-4 left-4')}
+
+            <!-- Decorative Postage Stamps -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="bg-[#FFF1DF] border-2 border-dashed border-strawberryRed rounded-xl px-3 py-1.5 text-center rotate-[-3deg]">
+                <div class="text-lg leading-none">🍓</div>
+                <div class="text-[10px] font-extrabold text-strawberryRed">2027</div>
+              </div>
+              <div class="text-center">
+                <div class="font-display font-bold text-sm sm:text-base text-strawberryRed tracking-wide">
+                  STRAWBERRY POST OFFICE
+                </div>
+                <div class="text-xs font-extrabold text-softBrown bg-babyPink/60 px-3 py-0.5 rounded-full inline-block mt-0.5">
+                  SPECIAL DELIVERY!
+                </div>
+              </div>
+              <div class="bg-[#F2F9EE] border-2 border-dashed border-[#7DA663] rounded-xl px-3 py-1.5 text-center rotate-[3deg]">
+                <div class="text-lg leading-none">✨</div>
+                <div class="text-[10px] font-extrabold text-[#5D8546]">AIRMAIL</div>
+              </div>
+            </div>
+
+            <!-- Package Label Card -->
+            <div class="bg-[#FFF1DF] border-2 border-softBrown/30 rounded-2xl p-4 sm:p-5 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between gap-2 border-b border-softBrown/15 pb-1.5">
+                <span class="font-extrabold text-softBrown">TO:</span>
+                <span class="font-bold text-strawberryRed text-right">A Very Special Human</span>
+              </div>
+              <div class="flex justify-between gap-2 border-b border-softBrown/15 pb-1.5">
+                <span class="font-extrabold text-softBrown">FROM:</span>
+                <span class="font-bold text-softBrown text-right">Azie</span>
+              </div>
+              <div class="flex justify-between gap-2 border-b border-softBrown/15 pb-1.5">
+                <span class="font-extrabold text-softBrown">CONTENTS:</span>
+                <span class="font-bold text-softBrown text-right">A Little Bit of Happiness</span>
+              </div>
+              <div class="flex justify-between gap-2 border-b border-softBrown/15 pb-1.5">
+                <span class="font-extrabold text-softBrown">DELIVERY DATE:</span>
+                <span class="font-bold text-softBrown text-right">January 1, 2027</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="font-extrabold text-softBrown">PACKAGE STATUS:</span>
+                <span class="font-extrabold text-right ${state.packageOpened ? 'text-[#5D8546]' : 'text-strawberryRed'}">
+                  ${state.packageOpened ? 'Opened & Ready! 🎉' : 'Waiting to be opened!'}
+                </span>
+              </div>
+            </div>
+
+            <p class="text-center text-[11px] sm:text-xs font-extrabold text-softBrown tracking-wide mt-4">
+              PLEASE HANDLE WITH CARE. CONTAINS GOOD VIBES AND LITTLE SURPRISES.
+            </p>
+
+            <!-- Ribbon & Lid Visual State -->
+            ${!state.packageOpened ? `
+              <div class="mt-5 flex flex-col items-center">
+                <div class="w-full h-3 bg-strawberryRed rounded-full mb-4 relative flex items-center justify-center">
+                  <span class="bg-strawberryRed text-white text-xs font-extrabold px-3 py-0.5 rounded-full border-2 border-white shadow-xs">
+                    🎀 Ribbon Tied Tight
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openPackage()"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-lg sm:text-xl px-8 py-3.5 rounded-full shadow-md transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                >
+                  <span>OPEN YOUR PACKAGE ♡</span>
+                </button>
+              </div>
+            ` : `
+              <div class="mt-5 bg-[#FFF9EC] border-2 border-pastelGreen rounded-2xl p-4 text-center animate-pop-in">
+                <div class="text-xs font-extrabold text-[#5D8546] uppercase tracking-wider mb-2">
+                  ✨ Ribbon Untied • Lid Open! Four Little Gift Boxes Revealed ✨
+                </div>
+                <div class="grid grid-cols-4 gap-2 mb-4">
+                  <div class="bg-babyPink/60 rounded-xl p-2 text-center">
+                    <div class="text-xl">🌸</div>
+                    <div class="text-[10px] font-extrabold text-softBrown">Gift 01</div>
+                  </div>
+                  <div class="bg-[#FFF1DF] rounded-xl p-2 text-center border border-babyPink">
+                    <div class="text-xl">💌</div>
+                    <div class="text-[10px] font-extrabold text-softBrown">Gift 02</div>
+                  </div>
+                  <div class="bg-[#F2F9EE] rounded-xl p-2 text-center border border-pastelGreen">
+                    <div class="text-xl">🩹</div>
+                    <div class="text-[10px] font-extrabold text-softBrown">Gift 03</div>
+                  </div>
+                  <div class="bg-[#FFE5EC] rounded-xl p-2 text-center border border-strawberryRed/40">
+                    <div class="text-xl">🩷</div>
+                    <div class="text-[10px] font-extrabold text-softBrown">Gift 04</div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="goToPage(4)"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-base sm:text-lg px-7 py-3 rounded-full shadow-md transition cursor-pointer"
+                >
+                  <span>Explore Little Gifts Inside →</span>
+                </button>
+              </div>
+            `}
+          </div>
+        </main>
+      `;
+    }
+
+    function renderPage4() {
+      const gift1Done = state.collectedStamps.includes('happiness');
+      const gift2Done = state.collectedStamps.includes('wish');
+      const gift3Done = state.collectedStamps.includes('cookie');
+      const gift4Done = state.collectedStamps.includes('love');
+      const gift4Unlocked = gift1Done && gift2Done && gift3Done;
+
+      return `
+        <main class="flex-1 flex flex-col items-center px-3 sm:px-6 pt-3 pb-4">
+          <div class="max-w-3xl w-full text-center mb-5 animate-pop-in">
+            <span class="inline-block bg-white text-strawberryRed font-extrabold text-xs px-3.5 py-1 rounded-full border border-babyPink mb-1.5">
+              GIFT BOXES INSIDE YOUR PARCEL
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl text-strawberryRed">
+              A little something for you!
+            </h1>
+            <p class="text-softBrown font-bold text-sm sm:text-base mt-1">
+              We’ve prepared a few little things. Go ahead and open them!
+            </p>
+          </div>
+
+          <!-- Balanced 2x2 Gift Grid -->
+          <div class="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- GIFT 01 -->
+            <div class="bg-white border-3 ${gift1Done ? 'border-pastelGreen' : 'border-babyPink'} rounded-[28px] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between animate-card-slide">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-babyPink/60 text-strawberryRed">
+                    GIFT 01
+                  </span>
+                  <span class="text-xs font-extrabold ${gift1Done ? 'text-[#5D8546]' : 'text-softBrown/70'}">
+                    ${gift1Done ? '✓ Opened' : 'Pink Gift Box'}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-3xl sm:text-4xl">🎁</span>
+                  <h2 class="font-display font-bold text-xl text-softBrown">
+                    A Little Happiness
+                  </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-softBrown/90 font-semibold leading-relaxed">
+                  A cute pink gift box containing four pastel affirmation cards that appear one by one.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openGiftModal('gift1')"
+                class="mt-4 w-full bg-babyPink hover:bg-strawberryRed hover:text-white text-softBrown font-display font-bold text-sm sm:text-base py-2.5 rounded-full transition cursor-pointer"
+              >
+                ${gift1Done ? 'Open Cards Again 🌸' : 'Open Gift 01 🌸'}
+              </button>
+            </div>
+
+            <!-- GIFT 02 -->
+            <div class="bg-white border-3 ${gift2Done ? 'border-pastelGreen' : 'border-babyPink'} rounded-[28px] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between animate-card-slide">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFF1DF] text-softBrown border border-babyPink">
+                    GIFT 02
+                  </span>
+                  <span class="text-xs font-extrabold ${gift2Done ? 'text-[#5D8546]' : 'text-softBrown/70'}">
+                    ${gift2Done ? '✓ All 4 Read' : `${state.gift2OpenedEnvelopes.length}/4 Envelopes`}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-3xl sm:text-4xl">💌</span>
+                  <h2 class="font-display font-bold text-xl text-softBrown">
+                    2027 Wishes
+                  </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-softBrown/90 font-semibold leading-relaxed">
+                  Four pastel envelopes decorated with flowers and tiny strawberry stamps for the year ahead.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openGiftModal('gift2')"
+                class="mt-4 w-full bg-babyPink hover:bg-strawberryRed hover:text-white text-softBrown font-display font-bold text-sm sm:text-base py-2.5 rounded-full transition cursor-pointer"
+              >
+                ${gift2Done ? 'View Wishes Again 💌' : 'Open Envelopes 💌'}
+              </button>
+            </div>
+
+            <!-- GIFT 03 -->
+            <div class="bg-white border-3 ${gift3Done ? 'border-pastelGreen' : 'border-babyPink'} rounded-[28px] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between animate-card-slide">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F2F9EE] text-[#5D8546] border border-pastelGreen">
+                    GIFT 03
+                  </span>
+                  <span class="text-xs font-extrabold ${gift3Done ? 'text-[#5D8546]' : 'text-softBrown/70'}">
+                    ${gift3Done ? '✓ Ready Anytime' : 'First Aid Kit'}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-3xl sm:text-4xl">🩹</span>
+                  <h2 class="font-display font-bold text-xl text-softBrown">
+                    Emergency Happiness Kit
+                  </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-softBrown/90 font-semibold leading-relaxed">
+                  A strawberry first aid kit with a heart symbol for instant hugs, laughs, and motivation.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openGiftModal('gift3')"
+                class="mt-4 w-full bg-babyPink hover:bg-strawberryRed hover:text-white text-softBrown font-display font-bold text-sm sm:text-base py-2.5 rounded-full transition cursor-pointer"
+              >
+                ${gift3Done ? 'Open Kit Again 🩹' : 'Open Happiness Kit 🩹'}
+              </button>
+            </div>
+
+            <!-- GIFT 04 -->
+            <div class="bg-white border-3 ${
+              gift4Done
+                ? 'border-pastelGreen'
+                : gift4Unlocked
+                ? 'border-strawberryRed'
+                : 'border-gray-200 bg-gray-50/70'
+            } rounded-[28px] p-5 shadow-sm transition flex flex-col justify-between animate-card-slide">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full ${
+                    gift4Unlocked ? 'bg-[#FFE5EC] text-strawberryRed' : 'bg-gray-200 text-gray-500'
+                  }">
+                    GIFT 04
+                  </span>
+                  <span class="text-xs font-extrabold ${
+                    gift4Done ? 'text-[#5D8546]' : gift4Unlocked ? 'text-strawberryRed' : 'text-gray-400'
+                  }">
+                    ${gift4Done ? '✓ Read' : gift4Unlocked ? '✨ Unlocked!' : '🔒 Locked'}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-3xl sm:text-4xl">${gift4Unlocked ? '🩷' : '🔒'}</span>
+                  <h2 class="font-display font-bold text-xl ${gift4Unlocked ? 'text-softBrown' : 'text-gray-500'}">
+                    One Tiny Surprise
+                  </h2>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold leading-relaxed ${gift4Unlocked ? 'text-softBrown/90' : 'text-gray-500'}">
+                  ${
+                    gift4Unlocked
+                      ? 'Psst… there’s one last thing! This one’s directly from Azie. No strawberries involved in writing this one. Well, maybe a little.'
+                      : 'Open Gifts 01, 02, and 03 first to unlock Azie’s special note!'
+                  }
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openGiftModal('gift4')"
+                class="mt-4 w-full font-display font-bold text-sm sm:text-base py-2.5 rounded-full transition ${
+                  gift4Unlocked
+                    ? 'bg-strawberryRed hover:bg-[#dc5e73] text-white cursor-pointer shadow-xs'
+                    : 'bg-gray-200 text-gray-500 cursor-pointer'
+                }"
+              >
+                ${gift4Unlocked ? 'Open Note From Azie 🩷' : 'Locked (Open Gifts 1–3 First) 🔒'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Proceed to Page 5 Banner -->
+          <div class="w-full max-w-4xl mt-6 bg-white/90 border-2 border-babyPink rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🥠</span>
+              <div class="text-center sm:text-left">
+                <div class="font-display font-bold text-softBrown text-base">
+                  Ready for a little 2027 fortune?
+                </div>
+                <div class="text-xs font-semibold text-softBrown/80">
+                  Berry has an oversized fortune cookie waiting on the next page!
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="goToPage(5)"
+              class="bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-sm sm:text-base px-6 py-2.5 rounded-full shadow-xs transition cursor-pointer shrink-0"
+            >
+              Visit Fortune Cookie →
+            </button>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderPage5() {
+      return `
+        <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 relative">
+          ${renderSparkle('top-8 left-6 sm:left-24')}
+          ${renderSparkle('top-14 right-8 sm:right-24')}
+
+          <div class="max-w-xl w-full bg-white border-4 border-babyPink rounded-[34px] p-6 sm:p-8 shadow-xl text-center animate-pop-in">
+            <span class="inline-block bg-[#FFF1DF] text-strawberryRed font-extrabold text-xs px-3.5 py-1 rounded-full border border-babyPink mb-2">
+              BERRY’S FORTUNE CORNER
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl text-strawberryRed">
+              A little fortune for you!
+            </h1>
+            <p class="text-softBrown font-bold text-sm sm:text-base mt-1 mb-5">
+              Let’s see what 2027 has in store…
+            </p>
+
+            <!-- Oversized Fortune Cookie Visual -->
+            <div class="relative flex flex-col items-center justify-center my-2">
+              <button
+                type="button"
+                onclick="crackFortuneCookie()"
+                key="${state.fortuneAnimKey}"
+                class="group focus:outline-none cursor-pointer transition-transform hover:scale-105 active:scale-95 ${
+                  state.fortuneCracked ? 'animate-crack-shake' : 'animate-float-slow'
+                }"
+                aria-label="Crack fortune cookie"
+              >
+                ${!state.fortuneCracked ? `
+                  <svg viewBox="0 0 180 120" class="w-44 sm:w-52 h-auto drop-shadow-md">
+                    <path d="M 22 66 C 18 32 58 18 90 48 C 122 18 162 32 158 66 C 154 96 118 104 90 82 C 62 104 26 96 22 66 Z"
+                          fill="#F7C576" stroke="#A66C75" stroke-width="3.2" />
+                    <path d="M 45 52 Q 90 74 135 52" stroke="#C98A3E" stroke-width="3" fill="none" stroke-linecap="round" />
+                    <circle cx="52" cy="44" r="3" fill="#FFF1DF" opacity="0.7" />
+                    <circle cx="128" cy="44" r="3" fill="#FFF1DF" opacity="0.7" />
+                  </svg>
+                ` : `
+                  <svg viewBox="0 0 210 120" class="w-48 sm:w-56 h-auto drop-shadow-md">
+                    <!-- Left Cracked Half -->
+                    <path d="M 18 68 C 14 34 52 22 76 48 L 62 66 L 78 80 C 54 98 22 92 18 68 Z"
+                          fill="#F7C576" stroke="#A66C75" stroke-width="3" />
+                    <!-- Right Cracked Half -->
+                    <path d="M 192 68 C 196 34 158 22 134 48 L 148 66 L 132 80 C 156 98 188 92 192 68 Z"
+                          fill="#F7C576" stroke="#A66C75" stroke-width="3" />
+                    <!-- Paper Strip Emerging -->
+                    <rect x="64" y="46" width="82" height="24" rx="5" fill="#FFFDF9" stroke="#E96F83" stroke-width="2" />
+                    <line x1="74" y1="55" x2="136" y2="55" stroke="#F9CED8" stroke-width="2" stroke-linecap="round" />
+                    <line x1="74" y1="62" x2="122" y2="62" stroke="#F9CED8" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                `}
+              </button>
+
+              <!-- Revealed Paper Fortune -->
+              ${state.fortuneCracked && state.fortuneText ? `
+                <div
+                  key="fortune-msg-${state.fortuneAnimKey}"
+                  class="mt-4 w-full bg-[#FFFDF9] border-2 border-dashed border-strawberryRed rounded-2xl p-4 sm:p-5 shadow-sm animate-pop-in"
+                >
+                  <div class="text-[11px] font-extrabold text-strawberryRed uppercase tracking-wider mb-1">
+                    🍓 Your 2027 Fortune Slip
+                  </div>
+                  <p class="font-hand text-2xl sm:text-3xl text-softBrown leading-snug">
+                    “${state.fortuneText}”
+                  </p>
+                </div>
+              ` : `
+                <p class="text-xs font-bold text-softBrown/80 mt-2">
+                  Tap the cookie or click the button below!
+                </p>
+              `}
+            </div>
+
+            <button
+              type="button"
+              onclick="crackFortuneCookie()"
+              class="mt-5 inline-flex items-center justify-center gap-2 bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-base sm:text-lg px-7 py-3 rounded-full shadow-md transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+            >
+              <span>${state.fortuneCracked ? 'CRACK ANOTHER COOKIE! 🥠' : 'CRACK MY COOKIE! 🥠'}</span>
+            </button>
+
+            <p class="text-[11px] sm:text-xs font-semibold text-softBrown/75 italic mt-5">
+              Fortune cookies are not responsible for actual life events. Berry is just being optimistic.
+            </p>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderPage6() {
+      return `
+        <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 relative overflow-hidden">
+          ${renderConfettiOverlay()}
+
+          <!-- Fireworks & Celebration Banner -->
+          <div class="w-full max-w-3xl bg-gradient-to-b from-[#2B2240] via-[#432B4A] to-[#6E3F55] border-4 border-white rounded-[36px] p-6 sm:p-8 text-center text-white shadow-2xl relative overflow-hidden animate-pop-in">
+            <!-- Decorative Tiny Fireworks -->
+            <div class="absolute top-5 left-6 w-12 h-12 rounded-full border-2 border-dotted border-babyPink" style="animation: fireworkBurst 2.2s infinite;"></div>
+            <div class="absolute top-8 right-8 w-14 h-14 rounded-full border-2 border-dotted border-[#FFE082]" style="animation: fireworkBurst 2.6s infinite 0.5s;"></div>
+            <div class="absolute bottom-24 left-10 text-xl animate-twinkle">🎆</div>
+            <div class="absolute bottom-28 right-10 text-xl animate-twinkle">🎇</div>
+
+            <div class="relative z-10">
+              <div class="inline-block bg-white/15 backdrop-blur-xs border border-white/25 px-4 py-1 rounded-full text-xs font-extrabold tracking-wider text-babyPink mb-2">
+                STRAWBERRY TOWN NEW YEAR CELEBRATION
+              </div>
+
+              <div class="font-display font-bold text-5xl sm:text-7xl text-[#FFE3E8] drop-shadow-md tracking-tight">
+                2027
+              </div>
+
+              <h1 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">
+                HAPPY NEW YEAR!
+              </h1>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-babyPink">
+                WELCOME, 2027 ♡
+              </h2>
+
+              <p class="text-white/95 font-bold text-sm sm:text-base mt-3">
+                Your happiness has been delivered successfully!
+              </p>
+              <p class="text-white/80 font-semibold text-xs sm:text-sm mt-1">
+                Thank you for visiting our little town. Hope to see you again!
+              </p>
+              <p class="font-hand text-2xl sm:text-3xl text-babyPink mt-2">
+                — from Azie 🍓
+              </p>
+
+              <!-- Glowing Windows & Celebrating Strawberries -->
+              <div class="mt-5 bg-white/12 border border-white/20 rounded-2xl p-4">
+                <div class="flex items-center justify-center gap-3 sm:gap-6 mb-2">
+                  <span class="text-2xl animate-bounce">🍓</span>
+                  ${renderBerry('celebrating', 'w-24 h-28 sm:w-28 sm:h-32', 'animate-berry-bounce')}
+                  <span class="text-2xl animate-bounce">🍓</span>
+                </div>
+
+                <!-- Glowing Town Windows -->
+                <div class="flex items-center justify-center gap-2 mb-3">
+                  <span class="w-4 h-4 rounded-sm bg-[#FFE082] shadow-[0_0_10px_#FFE082]"></span>
+                  <span class="w-4 h-4 rounded-sm bg-[#FFE082] shadow-[0_0_10px_#FFE082]"></span>
+                  <span class="w-4 h-4 rounded-sm bg-[#FFE082] shadow-[0_0_10px_#FFE082]"></span>
+                  <span class="w-4 h-4 rounded-sm bg-[#FFE082] shadow-[0_0_10px_#FFE082]"></span>
+                </div>
+
+                <div class="space-y-1 text-xs sm:text-sm font-bold text-white/95">
+                  <p>“YAYYY! Another successful delivery!”</p>
+                  <p>“Don’t forget to take care of yourself, okay?”</p>
+                  <p>“See you around! Have the sweetest year ever!”</p>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onclick="goToPage(1)"
+                  class="w-full sm:w-auto bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-sm sm:text-base px-6 py-3 rounded-full shadow-md transition cursor-pointer"
+                >
+                  VISIT STRAWBERRY TOWN AGAIN
+                </button>
+                <button
+                  type="button"
+                  onclick="restartFromBeginning()"
+                  class="w-full sm:w-auto bg-white hover:bg-babyPink text-softBrown font-display font-bold text-sm sm:text-base px-6 py-3 rounded-full shadow-md transition cursor-pointer"
+                >
+                  BACK TO THE BEGINNING
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // GIFT MODALS, STAMP DRAWER, TOAST & CELEBRATION POPUP
+    // =========================================================================
+    function renderGiftModal() {
+      if (!state.activeGiftModal) return '';
+
+      let modalBody = '';
+
+      if (state.activeGiftModal === 'gift1') {
+        const card = HAPPINESS_CARDS[state.gift1CardIndex] || HAPPINESS_CARDS[0];
+        const allViewed = HAPPINESS_CARDS.every((_, idx) => state.gift1ViewedCards.includes(idx));
+
+        modalBody = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-babyPink/60 text-strawberryRed">
+              GIFT 01 • A LITTLE HAPPINESS
+            </span>
+            <button type="button" onclick="closeGiftModal()" class="text-softBrown font-extrabold text-sm px-2.5 py-1 rounded-full hover:bg-babyPink/40 cursor-pointer">✕</button>
+          </div>
+
+          <h2 class="font-display font-bold text-2xl text-softBrown mb-1">
+            Pastel Affirmation Cards 🌸
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-softBrown/80 mb-4">
+            Cards appear one by one from the pink gift box. Tap through all four!
+          </p>
+
+          <!-- Card Selector Dots -->
+          <div class="flex items-center justify-center gap-2 mb-4">
+            ${HAPPINESS_CARDS.map((c, i) => {
+              const viewed = state.gift1ViewedCards.includes(i);
+              const active = state.gift1CardIndex === i;
+              return `
+                <button
+                  type="button"
+                  onclick="selectGift1Card(${i})"
+                  class="px-3 py-1 rounded-full text-xs font-extrabold border transition cursor-pointer ${
+                    active
+                      ? 'bg-strawberryRed text-white border-strawberryRed'
+                      : viewed
+                      ? 'bg-pastelGreen/50 text-[#456632] border-pastelGreen'
+                      : 'bg-white text-softBrown border-babyPink'
+                  }"
+                >
+                  Card ${i + 1} ${viewed ? '✓' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Active Affirmation Card -->
+          <div
+            key="g1-card-${state.gift1CardIndex}"
+            class="rounded-2xl border-2 p-5 shadow-xs animate-card-slide"
+            style="background-color: ${card.tint}; border-color: ${card.accent}55;"
+          >
+            <div class="text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: ${card.accent};">
+              ${card.badge}
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-softBrown mb-2">
+              ${card.title}
+            </h3>
+            <p class="text-softBrown font-bold text-sm sm:text-base leading-relaxed">
+              ${card.body}
+            </p>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="prevGift1Card()"
+              class="px-4 py-2 rounded-full bg-[#FFF1DF] text-softBrown font-extrabold text-xs sm:text-sm border border-babyPink hover:bg-babyPink/40 cursor-pointer"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              onclick="nextGift1Card()"
+              class="px-5 py-2.5 rounded-full bg-strawberryRed text-white font-display font-bold text-xs sm:text-sm hover:bg-[#dc5e73] cursor-pointer"
+            >
+              Next Card →
+            </button>
+          </div>
+
+          ${allViewed ? `
+            <div class="mt-4 bg-[#F2F9EE] border-2 border-pastelGreen rounded-2xl p-3.5 text-center animate-pop-in">
+              <p class="text-xs sm:text-sm font-extrabold text-[#456632]">
+                🍓 Berry thinks you deserve a little treat today!
+              </p>
+            </div>
+          ` : ''}
+        `;
+      } else if (state.activeGiftModal === 'gift2') {
+        const allOpened = WISH_ENVELOPES.every((env) => state.gift2OpenedEnvelopes.includes(env.id));
+        const activeEnv = WISH_ENVELOPES.find((e) => e.id === state.gift2ActiveEnvelope);
+
+        modalBody = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFF1DF] text-softBrown border border-babyPink">
+              GIFT 02 • 2027 WISHES
+            </span>
+            <button type="button" onclick="closeGiftModal()" class="text-softBrown font-extrabold text-sm px-2.5 py-1 rounded-full hover:bg-babyPink/40 cursor-pointer">✕</button>
+          </div>
+
+          <h2 class="font-display font-bold text-2xl text-softBrown mb-1">
+            Four Pastel Wish Envelopes 💌
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-softBrown/80 mb-4">
+            Click each envelope decorated with flowers and tiny strawberry stamps to unfold your wish.
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            ${WISH_ENVELOPES.map((env) => {
+              const opened = state.gift2OpenedEnvelopes.includes(env.id);
+              const selected = state.gift2ActiveEnvelope === env.id;
+              return `
+                <button
+                  type="button"
+                  onclick="openWishEnvelope('${env.id}')"
+                  class="text-left p-3.5 rounded-2xl border-2 transition cursor-pointer relative ${
+                    selected
+                      ? 'bg-[#FFF9EC] border-strawberryRed shadow-sm'
+                      : opened
+                      ? 'bg-[#F7FBF4] border-pastelGreen'
+                      : 'bg-[#FFF1DF] border-babyPink hover:border-strawberryRed/60'
+                  }"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xl">${opened ? '📭' : '✉️'}</span>
+                    <span class="text-sm bg-white px-1.5 py-0.5 rounded-md border border-babyPink">${env.stamp}</span>
+                  </div>
+                  <div class="font-display font-bold text-sm text-softBrown leading-snug">
+                    ${env.shortTitle}
+                  </div>
+                  <div class="text-[11px] font-bold mt-0.5 ${opened ? 'text-[#5D8546]' : 'text-strawberryRed'}">
+                    ${opened ? 'Opened ✓' : 'Tap to open'}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${activeEnv ? `
+            <div key="wish-${activeEnv.id}" class="bg-white border-2 border-babyPink rounded-2xl p-4 sm:p-5 shadow-xs animate-card-slide">
+              <div class="text-xs font-extrabold text-strawberryRed mb-1">
+                ${activeEnv.label}
+              </div>
+              <p class="text-softBrown font-bold text-sm sm:text-base leading-relaxed">
+                “${activeEnv.message}”
+              </p>
+            </div>
+          ` : `
+            <div class="bg-[#FFF9EC] border border-babyPink rounded-2xl p-4 text-center text-xs sm:text-sm font-bold text-softBrown/80">
+              Select any envelope above to read your 2027 wish!
+            </div>
+          `}
+
+          ${allOpened ? `
+            <div class="mt-4 bg-babyPink/45 border-2 border-strawberryRed/40 rounded-2xl p-3.5 text-center animate-pop-in">
+              <p class="text-xs sm:text-sm font-extrabold text-softBrown">
+                🍓 Berry wishes you the bestest year ever. Berry is very serious about this.
+              </p>
+            </div>
+          ` : ''}
+        `;
+      } else if (state.activeGiftModal === 'gift3') {
+        modalBody = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F2F9EE] text-[#5D8546] border border-pastelGreen">
+              GIFT 03 • EMERGENCY HAPPINESS KIT
+            </span>
+            <button type="button" onclick="closeGiftModal()" class="text-softBrown font-extrabold text-sm px-2.5 py-1 rounded-full hover:bg-babyPink/40 cursor-pointer">✕</button>
+          </div>
+
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="text-2xl">🍓</span>
+            <h2 class="font-display font-bold text-2xl text-softBrown">
+              Feeling a little meh?
+            </h2>
+            <span class="text-xl text-strawberryRed">♡</span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-softBrown/85 mb-4">
+            No worries! Berry has prepared some emergency happiness. Pick a button and get your little dose of happiness!
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+            <button
+              type="button"
+              onclick="triggerEmergency('hug')"
+              class="py-3 px-3 rounded-2xl font-display font-bold text-sm border-2 transition cursor-pointer active:scale-95 ${
+                state.gift3Category === 'hug'
+                  ? 'bg-strawberryRed text-white border-strawberryRed shadow-xs'
+                  : 'bg-[#FFE8EE] text-softBrown border-babyPink hover:border-strawberryRed'
+              }"
+            >
+              🤗 HUG ME!
+            </button>
+            <button
+              type="button"
+              onclick="triggerEmergency('laugh')"
+              class="py-3 px-3 rounded-2xl font-display font-bold text-sm border-2 transition cursor-pointer active:scale-95 ${
+                state.gift3Category === 'laugh'
+                  ? 'bg-strawberryRed text-white border-strawberryRed shadow-xs'
+                  : 'bg-[#FFF6DF] text-softBrown border-babyPink hover:border-strawberryRed'
+              }"
+            >
+              😂 MAKE ME LAUGH!
+            </button>
+            <button
+              type="button"
+              onclick="triggerEmergency('motivate')"
+              class="py-3 px-3 rounded-2xl font-display font-bold text-sm border-2 transition cursor-pointer active:scale-95 ${
+                state.gift3Category === 'motivate'
+                  ? 'bg-strawberryRed text-white border-strawberryRed shadow-xs'
+                  : 'bg-[#EFF8EA] text-softBrown border-pastelGreen hover:border-[#6E9B56]'
+              }"
+            >
+              🌟 MOTIVATE ME!
+            </button>
+          </div>
+
+          ${state.gift3Message ? `
+            <div
+              key="g3-msg-${state.gift3AnimKey}"
+              class="bg-[#FFFDF9] border-2 border-strawberryRed/50 rounded-2xl p-4 sm:p-5 text-center shadow-xs animate-pop-in"
+            >
+              <div class="text-[11px] font-extrabold text-strawberryRed uppercase tracking-wider mb-1">
+                Emergency Dose Delivered • Click again for another!
+              </div>
+              <p class="text-softBrown font-extrabold text-base sm:text-lg leading-snug">
+                “${state.gift3Message}”
+              </p>
+            </div>
+          ` : `
+            <div class="bg-[#FFF1DF] border border-babyPink rounded-2xl p-4 text-center text-xs sm:text-sm font-bold text-softBrown/80">
+              Press HUG ME!, MAKE ME LAUGH!, or MOTIVATE ME! to get a random dose.
+            </div>
+          `}
+        `;
+      } else if (state.activeGiftModal === 'gift4') {
+        const gift1Done = state.collectedStamps.includes('happiness');
+        const gift2Done = state.collectedStamps.includes('wish');
+        const gift3Done = state.collectedStamps.includes('cookie');
+        const unlocked = gift1Done && gift2Done && gift3Done;
+
+        if (!unlocked) {
+          modalBody = `
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gray-100 text-gray-500">
+                GIFT 04 • LOCKED
+              </span>
+              <button type="button" onclick="closeGiftModal()" class="text-softBrown font-extrabold text-sm px-2.5 py-1 rounded-full hover:bg-babyPink/40 cursor-pointer">✕</button>
+            </div>
+            <div class="text-center py-4">
+              <div class="text-4xl mb-2">🔒</div>
+              <h2 class="font-display font-bold text-xl text-softBrown mb-1">
+                One Tiny Surprise is still locked!
+              </h2>
+              <p class="text-xs sm:text-sm font-semibold text-softBrown/80 mb-4">
+                Open the first three gifts to unlock Azie’s personal note:
+              </p>
+              <div class="space-y-1.5 text-xs font-extrabold max-w-xs mx-auto text-left bg-[#FFF1DF] p-3.5 rounded-2xl border border-babyPink">
+                <div class="${gift1Done ? 'text-[#5D8546]' : 'text-softBrown'}">${gift1Done ? '✓' : '○'} Gift 01 — A Little Happiness</div>
+                <div class="${gift2Done ? 'text-[#5D8546]' : 'text-softBrown'}">${gift2Done ? '✓' : '○'} Gift 02 — 2027 Wishes</div>
+                <div class="${gift3Done ? 'text-[#5D8546]' : 'text-softBrown'}">${gift3Done ? '✓' : '○'} Gift 03 — Emergency Happiness Kit</div>
+              </div>
+              <button
+                type="button"
+                onclick="closeGiftModal()"
+                class="mt-5 bg-strawberryRed text-white font-display font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer"
+              >
+                Back to Gifts
+              </button>
+            </div>
+          `;
+        } else {
+          modalBody = `
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFE5EC] text-strawberryRed">
+                GIFT 04 • ONE TINY SURPRISE 🩷
+              </span>
+              <button type="button" onclick="closeGiftModal()" class="text-softBrown font-extrabold text-sm px-2.5 py-1 rounded-full hover:bg-babyPink/40 cursor-pointer">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-strawberryRed mb-1">
+              “Psst… there’s one last thing!”
+            </p>
+            <p class="text-xs font-semibold text-softBrown/80 mb-3">
+              “This one’s directly from Azie. No strawberries involved in writing this one. Well, maybe a little.”
+            </p>
+
+            <!-- Soft Paper Letter -->
+            <div class="paper-letter border-2 border-babyPink rounded-2xl p-5 sm:p-6 shadow-inner animate-card-slide max-h-[58vh] overflow-y-auto">
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-strawberryRed mb-3">
+                A little note from Azie ♡
+              </h2>
+              <div class="space-y-3 text-softBrown font-semibold text-sm sm:text-base leading-relaxed">
+                ${AZIE_LETTER_PARAGRAPHS.map((p) => `<p>${p}</p>`).join('')}
+              </div>
+              <div class="mt-4 pt-3 border-t border-babyPink/70 font-hand text-2xl sm:text-3xl text-strawberryRed">
+                <div>With love,</div>
+                <div>Azie ♡</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div
+          onclick="if (event.target === this) closeGiftModal()"
+          class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+        >
+          <div class="w-full max-w-lg bg-white border-4 border-babyPink rounded-[32px] p-5 sm:p-6 shadow-2xl animate-pop-in my-auto">
+            ${modalBody}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStampDrawerModal() {
+      if (!state.stampDrawerOpen) return '';
+      const count = state.collectedStamps.length;
+      return `
+        <div
+          onclick="if (event.target === this) toggleStampDrawer()"
+          class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div class="w-full max-w-xl bg-white border-4 border-babyPink rounded-[32px] p-5 sm:p-6 shadow-2xl animate-pop-in">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-display font-bold text-xl text-softBrown">Berry’s Stamp Collection</h3>
+                <p class="text-xs font-extrabold text-strawberryRed">${count} / ${STAMPS.length} stamps collected</p>
+              </div>
+              <button type="button" onclick="toggleStampDrawer()" class="text-softBrown font-extrabold text-sm px-2.5 py-1 rounded-full hover:bg-babyPink/40 cursor-pointer">✕</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-h-[60vh] overflow-y-auto pr-1">
+              ${STAMPS.map((st) => {
+                const unlocked = state.collectedStamps.includes(st.id);
+                return `
+                  <div
+                    class="p-3 rounded-2xl border-2 text-center transition ${
+                      unlocked ? 'border-strawberryRed/50' : 'bg-gray-100 border-gray-200 opacity-55 grayscale'
+                    }"
+                    style="${unlocked ? `background-color: ${st.bg};` : ''}"
+                  >
+                    <div class="text-2xl mb-1">${st.icon}</div>
+                    <div class="font-display font-bold text-xs text-softBrown">${st.name}</div>
+                    <div class="text-[10px] font-semibold text-softBrown/75 mt-0.5">${st.desc}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCitizenModal() {
+      if (!state.citizenModalOpen) return '';
+      return `
+        <div
+          onclick="if (event.target === this) closeCitizenModal()"
+          class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div class="w-full max-w-md bg-white border-4 border-strawberryRed rounded-[34px] p-6 sm:p-7 text-center shadow-2xl animate-pop-in">
+            <div class="flex justify-center mb-2">
+              ${renderBerry('celebrating', 'w-28 h-32', 'animate-berry-bounce')}
+            </div>
+            <span class="inline-block bg-babyPink/60 text-strawberryRed font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+              ALL 8 STAMPS COLLECTED! 🏅
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-strawberryRed leading-snug">
+              CONGRATULATIONS! You’re officially an honorary citizen of Strawberry Town!
+            </h2>
+            <p class="text-softBrown font-bold text-sm mt-2">
+              Berry has recorded your citizenship with extra strawberry sprinkles! 🍓✨
+            </p>
+            <button
+              type="button"
+              onclick="closeCitizenModal()"
+              class="mt-5 bg-strawberryRed hover:bg-[#dc5e73] text-white font-display font-bold text-base px-7 py-2.5 rounded-full shadow-md cursor-pointer"
+            >
+              Yay! Thank you, Berry ♡
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStampToast() {
+      if (!state.stampToast) return '';
+      return `
+        <div class="fixed bottom-5 right-4 z-40 bg-white border-2 border-strawberryRed rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 animate-pop-in max-w-xs">
+          <span class="text-2xl">${state.stampToast.icon}</span>
+          <div>
+            <div class="text-[10px] font-extrabold text-strawberryRed uppercase">New Stamp Unlocked!</div>
+            <div class="font-display font-bold text-sm text-softBrown">${state.stampToast.name}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConfettiOverlay() {
+      const colors = ['#E96F83', '#F9CED8', '#B8D3A6', '#FFF1DF', '#FFE082', '#C5A3FF'];
+      const pieces = Array.from({ length: 28 }, (_, i) => {
+        const left = ((i * 37) % 98) + 1;
+        const delay = ((i * 0.19) % 1.4).toFixed(2);
+        const duration = (2.4 + (i % 4) * 0.45).toFixed(2);
+        const color = colors[i % colors.length];
+        const size = i % 2 === 0 ? 'w-2.5 h-3.5 rounded-xs' : 'w-3 h-3 rounded-full';
+        return `<span class="fixed top-0 pointer-events-none z-40 ${size}" style="left:${left}%; background:${color}; animation: confettiFall ${duration}s linear ${delay}s forwards;"></span>`;
+      });
+      return pieces.join('');
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    function handleBerryTownClick() {
+      markInteracted();
+      soundEngine.pop();
+      state.berryWaving = true;
+      render();
+      setTimeout(() => {
+        state.berryWaving = false;
+        render();
+      }, 950);
+    }
+
+    function handleMailboxClick() {
+      markInteracted();
+      soundEngine.pop();
+      state.mailboxPopup = !state.mailboxPopup;
+      render();
+    }
+
+    function closeMailboxPopup() {
+      state.mailboxPopup = false;
+      render();
+    }
+
+    function nextDialogue() {
+      markInteracted();
+      soundEngine.pop();
+      if (state.dialogueIndex < BERRY_DIALOGUES_PAGE2.length - 1) {
+        state.dialogueIndex++;
+        render();
+      }
+    }
+
+    function openPackage() {
+      markInteracted();
+      soundEngine.sparkle();
+      state.packageOpened = true;
+      state.showConfetti = true;
+      unlockStamp('gift');
+      render();
+      setTimeout(() => {
+        state.showConfetti = false;
+        render();
+      }, 3200);
+    }
+
+    function openGiftModal(giftKey) {
+      markInteracted();
+      soundEngine.rustle();
+      state.activeGiftModal = giftKey;
+
+      if (giftKey === 'gift4') {
+        const unlocked =
+          state.collectedStamps.includes('happiness') &&
+          state.collectedStamps.includes('wish') &&
+          state.collectedStamps.includes('cookie');
+        if (unlocked) {
+          state.gift4Opened = true;
+          soundEngine.sparkle();
+          unlockStamp('love');
+        } else {
+          soundEngine.pop();
+        }
+      }
+      render();
+    }
+
+    function closeGiftModal() {
+      soundEngine.pop();
+      state.activeGiftModal = null;
+      render();
+    }
+
+    function selectGift1Card(idx) {
+      markInteracted();
+      soundEngine.rustle();
+      state.gift1CardIndex = idx;
+      if (!state.gift1ViewedCards.includes(idx)) {
+        state.gift1ViewedCards.push(idx);
+      }
+      if (HAPPINESS_CARDS.every((_, i) => state.gift1ViewedCards.includes(i))) {
+        unlockStamp('happiness');
+      }
+      render();
+    }
+
+    function prevGift1Card() {
+      const nextIdx = (state.gift1CardIndex - 1 + HAPPINESS_CARDS.length) % HAPPINESS_CARDS.length;
+      selectGift1Card(nextIdx);
+    }
+
+    function nextGift1Card() {
+      const nextIdx = (state.gift1CardIndex + 1) % HAPPINESS_CARDS.length;
+      selectGift1Card(nextIdx);
+    }
+
+    function openWishEnvelope(envId) {
+      markInteracted();
+      soundEngine.rustle();
+      state.gift2ActiveEnvelope = envId;
+      if (!state.gift2OpenedEnvelopes.includes(envId)) {
+        state.gift2OpenedEnvelopes.push(envId);
+      }
+      if (WISH_ENVELOPES.every((e) => state.gift2OpenedEnvelopes.includes(e.id))) {
+        unlockStamp('wish');
+      }
+      render();
+    }
+
+    function triggerEmergency(category) {
+      markInteracted();
+      soundEngine.pop();
+      const pool = EMERGENCY_MESSAGES[category] || [];
+      let nextMsg = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && nextMsg === state.gift3Message) {
+        nextMsg = pool[(pool.indexOf(nextMsg) + 1) % pool.length];
+      }
+      state.gift3Category = category;
+      state.gift3Message = nextMsg;
+      state.gift3AnimKey++;
+      unlockStamp('cookie');
+      render();
+    }
+
+    function crackFortuneCookie() {
+      markInteracted();
+      soundEngine.crack();
+      let nextFortune = FORTUNE_MESSAGES[Math.floor(Math.random() * FORTUNE_MESSAGES.length)];
+      if (FORTUNE_MESSAGES.length > 1 && nextFortune === state.fortuneText) {
+        nextFortune = FORTUNE_MESSAGES[(FORTUNE_MESSAGES.indexOf(nextFortune) + 1) % FORTUNE_MESSAGES.length];
+      }
+      state.fortuneCracked = true;
+      state.fortuneText = nextFortune;
+      state.fortuneAnimKey++;
+      unlockStamp('fortune');
+      render();
+    }
+
+    function toggleSound() {
+      markInteracted();
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) soundEngine.pop();
+      render();
+    }
+
+    function toggleMusic() {
+      markInteracted();
+      state.musicEnabled = !state.musicEnabled;
+      if (state.musicEnabled) {
+        soundEngine.startMusic();
+        soundEngine.sparkle();
+      } else {
+        soundEngine.stopMusic();
+      }
+      render();
+    }
+
+    function toggleStampDrawer() {
+      markInteracted();
+      soundEngine.pop();
+      state.stampDrawerOpen = !state.stampDrawerOpen;
+      render();
+    }
+
+    function closeCitizenModal() {
+      soundEngine.pop();
+      state.citizenModalOpen = false;
+      render();
+    }
+
+    function restartFromBeginning() {
+      markInteracted();
+      soundEngine.pop();
+      state.dialogueIndex = 0;
+      state.packageOpened = false;
+      state.gift1CardIndex = 0;
+      state.gift1ViewedCards = [0];
+      state.gift2OpenedEnvelopes = [];
+      state.gift2ActiveEnvelope = null;
+      state.gift3Category = null;
+      state.gift3Message = '';
+      state.gift4Opened = false;
+      state.fortuneCracked = false;
+      state.fortuneText = '';
+      goToPage(0, true);
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      const app = document.getElementById('app');
+      let pageContent = '';
+
+      switch (state.currentPage) {
+        case 0:
+          pageContent = renderPage0();
+          break;
+        case 1:
+          pageContent = renderPage1();
+          break;
+        case 2:
+          pageContent = renderPage2();
+          break;
+        case 3:
+          pageContent = renderPage3();
+          break;
+        case 4:
+          pageContent = renderPage4();
+          break;
+        case 5:
+          pageContent = renderPage5();
+          break;
+        case 6:
+          pageContent = renderPage6();
+          break;
+        default:
+          pageContent = renderPage1();
+      }
+
+      app.innerHTML = `
+        <div>
+          ${renderTopBar()}
+          ${state.currentPage > 0 ? renderStampStrip() : ''}
+          ${pageContent}
+        </div>
+        <div>
+          ${renderBottomNav()}
+          <footer class="w-full text-center py-4 px-4 text-xs sm:text-sm font-bold text-softBrown/85 border-t border-babyPink/60 bg-white/55">
+            Made with lots of little happiness, from Azie. ♡
+          </footer>
+        </div>
+        ${renderGiftModal()}
+        ${renderStampDrawerModal()}
+        ${renderCitizenModal()}
+        ${renderStampToast()}
+      `;
+    }
+
+    // Initialize loading screen on start
+    startLoadingSequence();
+    render();
+  </script>
+</body>
+</html>
